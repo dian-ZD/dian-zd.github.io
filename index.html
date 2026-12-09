@@ -12,7 +12,8 @@
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
 <link rel="preload" href="./assets/fonts/BricolageGrotesque-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./css/site.css">
-<script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'motion');</script>
+<!-- 动画不依赖系统「减少动态效果」开关：无论系统设置如何都固定用 motion，动画正常加载 -->
+<script>document.documentElement.classList.add('motion');</script>
 <script>
 // 双击文件打开时（file://），浏览器会以 CORS 为由拦掉 ES module，
 // 页面看着正常但所有动画都不会运行。这里只提示一句，不影响线上。
@@ -209,7 +210,7 @@ if (location.protocol === 'file:') {
 
     <ol class="people">
       <li class="person" data-rv>
-        <div class="person-face"><img src="./assets/avatars/dianzd.webp" alt="点中点的头像" width="320" height="320" loading="lazy" decoding="async"></div>
+        <div class="person-face"><img class="spin-crazy" src="./assets/avatars/dianzd.webp" alt="点中点的头像" width="320" height="320" loading="lazy" decoding="async"></div>
         <h3 class="person-name">点中点</h3>
         <div class="person-body">
           <p>你好，我是点中点，如你所见我是一个阴阳脑袋的方块人...团队核心成员，你现在看到的这个官网就是我写的😋 还有服务器和 Cubex系列 的主要负责人都是我哦~ 《越权者》系列短篇动画负责人</p>
