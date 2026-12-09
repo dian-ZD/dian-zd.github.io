@@ -57,13 +57,12 @@ export function initCubex({ isStill, getVh }) {
   if (!sec || !stage || !frame || !iframe) return;
 
   let scale = 1;
-  let doc = null, items = [], progress = 0, done = false, started = false, frozen = false;
+  let doc = null, items = [], progress = 0, done = false, started = false;
 
   const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
   // 干净的减速：不回弹。原来的 back-out 会冲过落点 6%，
   // 侧栏那种 400px 宽的块冲过头就是「压到旁边那块」的来源
   const easeOut = t => 1 - Math.pow(1 - t, 3);
-  const still = () => isStill();
 
   function fit() {
     scale = stage.clientWidth / FRAME_W;
@@ -104,26 +103,13 @@ export function initCubex({ isStill, getVh }) {
       };
     });
 
-    if (still()) {
-      // 减少动态效果：直接给成品，之后的滚动不再改这些元素
-      frozen = true;
-      items.forEach(it => {
-        it.el.style.transform = '';
-        it.el.style.opacity = '';
-        it.el.style.removeProperty('--fly');
-        it.el.classList.remove('cx-fly');
-        it.landed = true;
-      });
-      stage.classList.add('done');
-      done = true;
-    } else {
-      render(progress);
-    }
+    // 飞入拼合动画不依赖「减少动态效果」开关：无论系统是否关闭动画效果都正常播放
+    render(progress);
     return true;
   }
 
   function render(p) {
-    if (!items.length || frozen) return;
+    if (!items.length) return;
 
     // 窗口本体一进场就是实体，滚起来才往里装东西；
     // 只留一点点下沉和缩放，作为从上一屏带进来的过渡

@@ -3,7 +3,7 @@
 //   1. 所有滚动相关的读写合并到一个 rAF 循环（scroll 事件只置脏位，不读布局）
 //   2. 每个模块只在自己的版块接近视口时初始化，离开视口时停止逐帧工作
 //   3. 只写 transform / opacity / 少量 CSS 变量；布局尺寸只在 resize 时读取并缓存
-//   4. html.still（prefers-reduced-motion）时跳过所有逐帧动画，只保留静态结果
+//   4. 动画不依赖系统「减少动态效果」开关：无论系统设置如何，逐帧动画都正常运行
 
 import { initHero } from './hero.js';
 import { initCubex } from './cubex.js';
@@ -11,18 +11,10 @@ import { initCubex } from './cubex.js';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-let still = reduce.matches;
+// 动画不看系统「减少动态效果」开关：无论系统是否关闭动画效果，动画都正常加载播放
+let still = false;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-
-// 用户在浏览中切换“减少动态效果”时实时生效
-reduce.addEventListener?.('change', e => {
-  still = e.matches;
-  root.classList.toggle('still', still);
-  root.classList.toggle('motion', !still);
-  tick();
-});
 
 /* ---------------- 滚动调度 ---------------- */
 const scrollJobs = new Set();
@@ -175,7 +167,8 @@ function initChapters() {
 
 function initReveal() {
   const els = $$('[data-rv]');
-  if (still || !('IntersectionObserver' in window)) { $$('[data-hl]').forEach(h => h.classList.add('on')); return; }
+  // 揭示动画不依赖「减少动态效果」开关：无论系统是否关闭动画效果都正常加载
+  if (!('IntersectionObserver' in window)) { $$('[data-hl]').forEach(h => h.classList.add('on')); return; }
   root.classList.add('rv');
   // 同一父容器里的兄弟元素依次错开 70ms，形成节奏而不是同时出现
   const groups = new Map();

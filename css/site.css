@@ -76,6 +76,8 @@ mark{background:none;color:inherit}
 .rv [data-rv]{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
 .rv [data-rv].in{opacity:1;transform:none}
 
+
+
 /* ---------- 导航：胶囊岛（与旧站同一套尺寸） ---------- */
 .island-wrap{position:fixed;top:16px;left:0;right:0;z-index:60;display:flex;justify-content:center;padding-inline:12px;pointer-events:none;transition:transform .55s var(--ease)}
 .island-wrap.away{transform:translate3d(0,calc(-100% - 24px),0)}
@@ -247,6 +249,9 @@ mark{background:none;color:inherit}
 .person-face{width:96px;height:96px;border-radius:50%;overflow:hidden;background:var(--panel-2);box-shadow:inset 0 0 0 1px var(--line-2)}
 .person-face img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s var(--ease),transform .8s var(--ease)}
 .person:hover .person-face img{filter:none;transform:scale(1.05)}
+/* 点中点头像疯狂旋转；没有 .spin-crazy 的其他头像保持不动 */
+.person-face img.spin-crazy{animation:avatar-spin .8s linear infinite}
+@keyframes avatar-spin{to{transform:rotate(360deg)}}
 .person-face.initial{display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--red)}
 .person-name{font-size:clamp(28px,3vw,44px);font-weight:700;line-height:1.1;letter-spacing:-.01em}
 .person-body>p:not(.card-en){font-size:15.5px;line-height:1.9;color:var(--muted)}
